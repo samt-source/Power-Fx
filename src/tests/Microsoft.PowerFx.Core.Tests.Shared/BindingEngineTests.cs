@@ -224,7 +224,20 @@ namespace Microsoft.PowerFx.Tests
             var result = engine.Check("First([1,2,3]).foo");
             Assert.False(result.IsSuccess);
             Assert.Single(result.Errors);
-            AssertContainsError(result, "Error 14-18: Name isn't valid. 'foo' isn't recognized.");
+            AssertContainsError(result, "Error 14-18: Name isn't valid. 'foo' isn't a field of the record or table before the '.'.");
+        }
+
+        [Fact]
+        public void CheckMissingFieldAndMissingNameErrorsDiffer()
+        {
+            // A missing field and an unknown name should give different messages (issue #389).
+            var config = new PowerFxConfig();
+            var engine = new Engine(config);
+            var result = engine.Check("{a:1}.MissingField + MissingVar");
+            Assert.False(result.IsSuccess);
+            Assert.Equal(2, result.Errors.Count());
+            AssertContainsError(result, "Error 5-18: Name isn't valid. 'MissingField' isn't a field of the record or table before the '.'.");
+            AssertContainsError(result, "Error 21-31: Name isn't valid. 'MissingVar' isn't recognized.");
         }
 
         [Fact]

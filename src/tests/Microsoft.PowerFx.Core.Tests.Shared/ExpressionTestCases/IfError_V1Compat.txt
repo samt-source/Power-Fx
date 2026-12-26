@@ -124,19 +124,19 @@ Errors: Error 34-43: Incompatible type. The item you are trying to put into a ta
 // AllErrors
 
 >> IfError( 1/0, First( AddColumns( AllErrors, Foo, 1 ) ).Foo )
-Errors: Error 33-42: Can't add columns to a system record or table of system records. Use ShowColumns to extract the specific columns you need first.|Error 21-31: The function 'AddColumns' has some invalid arguments.|Error 54-58: Name isn't valid. 'Foo' isn't recognized.|Error 0-7: The function 'IfError' has some invalid arguments.
+Errors: Error 33-42: Can't add columns to a system record or table of system records. Use ShowColumns to extract the specific columns you need first.|Error 21-31: The function 'AddColumns' has some invalid arguments.|Error 54-58: Name isn't valid. 'Foo' isn't a field of the record or table before the '.'.|Error 0-7: The function 'IfError' has some invalid arguments.
 
 >> IfError( 1/0, Value( First( DropColumns( AllErrors, Message ) ).Kind ) )
 13
 
 >> IfError( 1/0, Value( First( AddColumns( DropColumns( AllErrors, Message ), Foo, 1 ) ).Kind ) )
-Errors: Error 40-73: Can't add columns to a system record or table of system records. Use ShowColumns to extract the specific columns you need first.|Error 28-38: The function 'AddColumns' has some invalid arguments.|Error 85-90: Name isn't valid. 'Kind' isn't recognized.|Error 14-19: The function 'Value' has some invalid arguments.
+Errors: Error 40-73: Can't add columns to a system record or table of system records. Use ShowColumns to extract the specific columns you need first.|Error 28-38: The function 'AddColumns' has some invalid arguments.|Error 85-90: Name isn't valid. 'Kind' isn't a field of the record or table before the '.'.|Error 14-19: The function 'Value' has some invalid arguments.
 
 >> IfError( 1/0, Value( First( AddColumns( ShowColumns( DropColumns( AllErrors, Message ), Kind ), Foo, 1 ) ).Kind ) )
 13
 
 >> IfError( 1/0, Value( First( RenameColumns( AllErrors, Message, Msg ) ).Kind ) )
-Errors: Error 43-52: Can't rename columns of a system record or table of system records. Use ShowColumns to extract the specific columns you need first.|Error 28-41: The function 'RenameColumns' has some invalid arguments.|Error 70-75: Name isn't valid. 'Kind' isn't recognized.|Error 14-19: The function 'Value' has some invalid arguments.
+Errors: Error 43-52: Can't rename columns of a system record or table of system records. Use ShowColumns to extract the specific columns you need first.|Error 28-41: The function 'RenameColumns' has some invalid arguments.|Error 70-75: Name isn't valid. 'Kind' isn't a field of the record or table before the '.'.|Error 14-19: The function 'Value' has some invalid arguments.
 
 >> IfError( 1/0, Value( First( ShowColumns( AllErrors, Kind ) ).Kind ) )
 13

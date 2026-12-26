@@ -1156,7 +1156,7 @@ namespace Microsoft.PowerFx.Interpreter.Tests
 
             Assert.False(result.IsSuccess);
             Assert.Single(result.Errors);
-            Assert.StartsWith("Error 14-18: Name isn't valid. 'foo' isn't recognized", result.Errors.First().ToString());
+            Assert.StartsWith("Error 14-18: Name isn't valid. 'foo' isn't a field of the record or table before the '.'.", result.Errors.First().ToString());
         }
 
         [Fact]
@@ -1178,7 +1178,7 @@ namespace Microsoft.PowerFx.Interpreter.Tests
 
             Assert.False(result.IsSuccess);
             Assert.Single(result.Errors);
-            Assert.StartsWith("Error 9-15: Name isn't valid. 'Value' isn't recognized", result.Errors.First().ToString());
+            Assert.StartsWith("Error 9-15: Name isn't valid. 'Value' isn't a field of the record or table before the '.'.", result.Errors.First().ToString());
         }
 
         [Fact]

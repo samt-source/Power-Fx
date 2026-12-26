@@ -45,7 +45,7 @@ Errors: Error 26-27: The specified column 'c' does not exist. The column with th
 4
 
 >> Last(ShowColumns(Table({a:1,b:2},{a:3,b:4}), b)).a
-Errors: Error 48-50: Name isn't valid. 'a' isn't recognized.
+Errors: Error 48-50: Name isn't valid. 'a' isn't a field of the record or table before the '.'.
 
 >> ShowColumns([1, 2, 3], Value)
 Table({Value:1},{Value:2},{Value:3})

@@ -600,7 +600,7 @@ Table({Txt:"f81d4fae-7dec-11d0-a765-00a0c91e6bf6"})
 #no value
 
 >> AddressOf( p: Person ):Text = p.Address;
-Errors: Error 31-39: Name isn't valid. 'Address' isn't recognized.
+Errors: Error 31-39: Name isn't valid. 'Address' isn't a field of the record or table before the '.'.
 
 >> AddressOf( p: Person ):Text = p.Name;
 #no value

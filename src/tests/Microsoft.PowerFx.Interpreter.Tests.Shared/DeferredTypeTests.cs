@@ -94,7 +94,7 @@ namespace Microsoft.PowerFx.Interpreter
         [InlineData("$\"Test {X} {R}\"", "ErrBadType_ExpectedType_ProvidedType")]
         [InlineData("X + R", "ErrBadType_ExpectedTypesCSV")]
         [InlineData("X.field + N.field", "ErrInvalidDot")]
-        [InlineData("Index([1,2,3], X).missing", "ErrInvalidName")]
+        [InlineData("Index([1,2,3], X).missing", "ErrInvalidField")]
         [InlineData("X < \"2021-12-09T20:28:52Z\"", "ErrBadType_ExpectedTypesCSV")]
         [InlineData("First(Sum(X, 1))", "ErrBadType_ExpectedType_ProvidedType")]
 

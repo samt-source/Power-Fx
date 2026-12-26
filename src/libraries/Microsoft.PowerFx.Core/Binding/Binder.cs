@@ -3721,7 +3721,9 @@ namespace Microsoft.PowerFx.Core.Binding
                     }
                     else
                     {
-                        SetDottedNameError(node, TexlStrings.ErrInvalidName, node.Right.Name.Value);
+                        // The left side is a record or table that has no field with this name.
+                        // Report it as a missing field, so it reads differently from an unknown variable name.
+                        SetDottedNameError(node, TexlStrings.ErrInvalidField, node.Right.Name.Value);
                         return;
                     }
                 }

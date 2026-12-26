@@ -67,7 +67,7 @@ Errors: Error 12-14: Regular expression must be a constant value.|Error 0-5: The
 Error({Kind:ErrorKind.Div0})
 
 >> Match("Hello", Right("llo", 3)).FullMatch
-Errors: Error 15-30: Regular expression must be a constant value.|Error 0-5: The function 'Match' has some invalid arguments.|Error 31-41: Name isn't valid. 'FullMatch' isn't recognized.
+Errors: Error 15-30: Regular expression must be a constant value.|Error 0-5: The function 'Match' has some invalid arguments.|Error 31-41: Name isn't valid. 'FullMatch' isn't a field of the record or table before the '.'.
 
 >> Match( "q-----b-__P-P-K---__---P----__------P-__-p-NP--P__n----n--__p--pBpNp__r-bk---r__1411110000_045_000_00", 
     "(" & "[QR]-*k|k-*[QR]|[QR].{9}(-.{9})*k|k.{9}(-.{9})*[QR]|" & 
